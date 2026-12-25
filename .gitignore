@@ -1,0 +1,13 @@
+# Environnement et fichiers temporaires
+venv/
+__pycache__/
+.claude/
+exemple_chats.jpg
+resultat.jpg
+
+# Photos personnelles : le dépôt est public
+donnees/
+
+# Modèles téléchargés automatiquement ; seul notre modèle entraîné est partagé
+modeles/*
+!modeles/perso/

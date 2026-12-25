@@ -1,0 +1,9 @@
+torch>=2.6
+torchvision
+transformers>=5.0,<6
+pillow
+numpy
+fastapi
+uvicorn
+python-multipart
+scipy
