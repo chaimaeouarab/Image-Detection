@@ -1,6 +1,7 @@
 """Application web locale. Lancer : python serveur.py  puis ouvrir http://127.0.0.1:8000"""
 import io
 import json
+import sys
 import threading
 import time
 import webbrowser
@@ -117,6 +118,9 @@ def annoter(image: UploadFile = File(...), boites: str = Form(...)):
 
 
 if __name__ == "__main__":
-    print(f"\n  Ouvrez http://127.0.0.1:{PORT}  (Ctrl+C pour arrêter)\n")
-    threading.Timer(1.5, webbrowser.open, [f"http://127.0.0.1:{PORT}"]).start()
+    if "--api" in sys.argv:  # l'interface Next.js ouvre elle-même le navigateur
+        print("\n  Serveur Python prêt pour Next.js. Laissez cette fenêtre ouverte.\n")
+    else:
+        print(f"\n  Ouvrez http://127.0.0.1:{PORT}  (Ctrl+C pour arrêter)\n")
+        threading.Timer(1.5, webbrowser.open, [f"http://127.0.0.1:{PORT}"]).start()
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")

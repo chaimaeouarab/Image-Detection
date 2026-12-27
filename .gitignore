@@ -11,3 +11,7 @@ donnees/
 # Modèles téléchargés automatiquement ; seul notre modèle entraîné est partagé
 modeles/*
 !modeles/perso/
+
+# Next.js
+frontend/node_modules/
+frontend/.next/

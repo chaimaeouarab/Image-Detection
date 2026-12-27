@@ -2,4 +2,9 @@
 *.py text
 *.md text
 *.html text
+*.js text
+*.mjs text
+*.css text
+*.json text
+*.svg text
 *.safetensors binary

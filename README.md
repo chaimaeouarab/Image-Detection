@@ -23,6 +23,27 @@ Double-cliquer sur `2_LANCER.bat`. La page http://127.0.0.1:8000 s'ouvre dans le
 - **Caméra** : autoriser la caméra et montrer un objet.
 - **Mes objets** : ajouter des images d'objets que le modèle ne connaît pas encore.
 
+## Version Next.js
+
+L'interface existe aussi en Next.js, dans le dossier `frontend`. Les modèles et le serveur Python sont les mêmes.
+
+1. Installer [Node.js LTS](https://nodejs.org) (version 20.9 ou plus récente).
+2. Double-cliquer sur `5_LANCER_NEXTJS.bat`. La première fois, Next.js s'installe.
+3. La page http://127.0.0.1:3000 s'ouvre.
+
+```
+Navigateur  ->  Next.js (port 3000)  ->  serveur.py (port 8000)  ->  modèles
+```
+
+| Dossier | Contenu |
+|---|---|
+| `frontend/app` | Les trois pages : Photo, Caméra, Mes objets |
+| `frontend/components` | Les éléments réutilisés : menu, réglages, liste |
+| `frontend/hooks` | La caméra et la liste des modèles |
+| `frontend/lib` | Les appels au serveur Python et le dessin des rectangles |
+
+`2_LANCER.bat` ouvre toujours la première interface, sans Node.js.
+
 ## Quels modèles, et pourquoi deux ?
 
 | Modèle | Rôle | Vitesse mesurée* |
