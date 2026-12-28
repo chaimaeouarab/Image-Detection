@@ -1,5 +1,5 @@
+//envoie les images à Python
 // Toutes les communications avec le serveur Python passent par ce fichier.
-
 export class ServeurAbsent extends Error {}
 
 async function appel(url, corps) {

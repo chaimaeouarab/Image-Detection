@@ -1,3 +1,4 @@
+#Il reçoit l'image de l'interface, appelle detecteur.py et renvoie la réponse en JSON.
 """Application web locale. Lancer : python serveur.py  puis ouvrir http://127.0.0.1:8000"""
 import io
 import json
@@ -44,7 +45,7 @@ def liste_modeles():
     return modeles_disponibles()
 
 
-@app.post("/api/detecter")
+@app.post("/api/detecter") #quand il recoit limage de frontend, il lenvoie a ladresse /api/detecter
 def detecter(
     image: UploadFile = File(...),
     modele: str = Form("dfine-nano"),
@@ -55,17 +56,17 @@ def detecter(
         raise HTTPException(400, "Taille acceptée : 320, 480 ou 640.")
     if modele not in modeles_disponibles():
         raise HTTPException(400, "Ce modèle n'est pas disponible.")
-    photo = lire_image(image)
+    photo = lire_image(image) # 1. ouvre l'image reçue
     with verrou_calcul:
         try:
-            detecteur = obtenir(modele)
+            detecteur = obtenir(modele) # 2. prend le modèle choisi
         except OSError as erreur:
             print(erreur)
             raise HTTPException(
                 503, "Le modèle n'a pas pu être téléchargé. Vérifiez la connexion internet."
             )
-        objets, duree = detecteur.detecter(photo, seuil, taille)
-    return {"largeur": photo.width, "hauteur": photo.height, "duree_ms": duree, "objets": objets}
+        objets, duree = detecteur.detecter(photo, seuil, taille) # 3. cherche les objets
+    return {"largeur": photo.width, "hauteur": photo.height, "duree_ms": duree, "objets": objets} # 4. renvoie la réponse json
 
 
 @app.get("/api/donnees")
@@ -79,9 +80,13 @@ def resume_donnees():
             compte[classes[int(ligne.split()[0])]] += 1
     return {"images": images, "classes": compte}
 
-
-@app.post("/api/annoter")
-def annoter(image: UploadFile = File(...), boites: str = Form(...)):
+#Elle est lancée quand vous cliquez sur « Enregistrer l'image » dans Mes objets
+#reçoit la photo, le nom de l'objet et le rectangle ;
+#ajoute le nom à la fin de classes.txt s'il est nouveau ;
+#enregistre la photo dans donnees\images ;
+#enregistre l'annotation dans donnees\labels, avec le même nom de fichier.
+@app.post("/api/annoter")  
+def annoter(image: UploadFile = File(...), boites: str = Form(...)):  
     """Enregistre une image annotée au format YOLO : classe, centre x, centre y, largeur, hauteur."""
     photo = lire_image(image)
     try:

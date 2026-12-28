@@ -36,7 +36,7 @@ def lister(dossier, partie=""):
     return exemples
 
 
-def separer(dossier, graine):
+def separer(dossier, graine): #80 % des images pour apprendre, 20 % pour vérifier
     if (dossier / "images" / "train").exists():
         return lister(dossier, "train"), lister(dossier, "val")
     exemples = lister(dossier)
@@ -146,7 +146,7 @@ def main():
 
     base = DOSSIER_MODELES / "dfine-nano"
     source = str(base) if (base / "config.json").exists() else MODELES["dfine-nano"]["source"]
-    processeur = AutoImageProcessor.from_pretrained(source)
+    processeur = AutoImageProcessor.from_pretrained(source) #Prend D-FINE nano déjà entraîné
     modele = DFineForObjectDetection.from_pretrained(
         source,
         num_labels=len(classes),
@@ -157,8 +157,8 @@ def main():
 
     # Le CNN sait déjà lire une image : on le gèle, ce qui rend l'entraînement possible sur CPU.
     for nom, parametre in modele.named_parameters():
-        if "backbone" in nom:
-            parametre.requires_grad = False
+        if "backbone" in nom: 
+            parametre.requires_grad = False  #Gèle le CNN
     # La tête de classification est neuve : elle apprend plus vite que le reste, déjà entraîné.
     tete = [q for n, q in modele.named_parameters() if q.requires_grad and "class_embed" in n]
     reste = [q for n, q in modele.named_parameters() if q.requires_grad and "class_embed" not in n]
@@ -185,9 +185,9 @@ def main():
             entrees = processeur(images=list(images), return_tensors="pt", size=taille)
             perte = modele(pixel_values=entrees["pixel_values"], labels=list(cibles)).loss
             optimiseur.zero_grad()
-            perte.backward()
+            perte.backward()   #Calcule comment corriger les erreurs
             torch.nn.utils.clip_grad_norm_(tete + reste, 0.1)
-            optimiseur.step()
+            optimiseur.step()  #Corrige les poids
             planning.step()
             perte_totale += perte.item()
             lots += 1
@@ -200,7 +200,7 @@ def main():
             note = "  <- meilleur, enregistré"
         reste_min = (time.time() - debut) / epoque * (args.epoques - epoque) / 60
         print(f"époque {epoque:>3}/{args.epoques}  perte {perte_totale / lots:7.3f}  "
-              f"mAP50 {score:.3f}  reste ~{reste_min:.0f} min{note}", flush=True)
+              f"mAP50 {score:.3f}  reste ~{reste_min:.0f} min{note}", flush=True)  #Calcule la note
     print(f"\nTerminé. Meilleur mAP50 : {meilleur:.3f}. Modèle enregistré dans {args.sortie}")
     print("Dans l'application, choisissez « Mon modèle ».")
 

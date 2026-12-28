@@ -1,3 +1,4 @@
+rem cree lenvironment python de projet et install les biblio et verifier les modeles
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"

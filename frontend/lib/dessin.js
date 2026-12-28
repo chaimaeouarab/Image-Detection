@@ -1,4 +1,4 @@
-// Dessin des rectangles et des noms sur le canvas placé au-dessus de l'image.
+//dessine les rectangles et les noms
 
 /** Donne toujours la même couleur au même objet. */
 export function couleur(nom) {

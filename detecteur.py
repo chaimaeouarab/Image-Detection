@@ -79,7 +79,7 @@ class Detecteur:
             self.processeur = AutoImageProcessor.from_pretrained(source, **options)
             self.modele = DFineForObjectDetection.from_pretrained(source, **options)
         self.modele.eval()
-
+#préparer l'image → la donner au modèle → garder les scores au-dessus du seuil → renvoyer nom, score et rectangle
     def detecter(self, image, seuil=0.5, taille=640):
         """Renvoie (liste d'objets, durée en millisecondes) pour une image PIL en RGB."""
         debut = time.perf_counter()

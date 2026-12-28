@@ -1,3 +1,4 @@
+//le titre et le menu, communs à toutes les pages
 import Navigation from '@/components/Navigation';
 import './globals.css';
 

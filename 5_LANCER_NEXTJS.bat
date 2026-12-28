@@ -1,3 +1,4 @@
+rem demarre les 2 serveurs
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
